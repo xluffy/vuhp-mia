@@ -145,8 +145,11 @@ def main():
                     date_str = raw_date.split(" GMT")[0]
                     dt = datetime.strptime(date_str, "%a %b %d %Y %H:%M:%S")
                     year_folder = dt.strftime("%Y")
+                    month_folder = dt.strftime("%m")
                     day_folder = dt.strftime("%Y-%m-%d")
-                    target_path = Path(SAVE_ROOT) / year_folder / day_folder
+                    target_path = (
+                        Path(SAVE_ROOT) / year_folder / month_folder / day_folder
+                    )
                 except:
                     target_path = Path(SAVE_ROOT) / "unknown"
 
