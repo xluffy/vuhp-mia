@@ -94,7 +94,7 @@ def save_offset(offset):
 
 def main():
     load_env()
-    bearer_token = os.getenv("BEARER_TOKEN")
+    bearer_token = os.environ["BEARER_TOKEN"]
     if not bearer_token:
         print("Error: BEARER_TOKEN not found in environment.")
         return
@@ -127,7 +127,7 @@ def main():
                 res = conn.getresponse()
                 raw_data = res.read().decode()
                 data = json.loads(raw_data)
-            except (http.client.RemoteDisconnected, ConnectionResetError) as e:
+            except (http.client.RemoteDisconnected, ConnectionResetError) as _e:
                 print(f"Server closed connection at offset {offset}. Retrying in 5s...")
                 time.sleep(5)
                 continue
